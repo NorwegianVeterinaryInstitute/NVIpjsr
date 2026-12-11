@@ -1,8 +1,8 @@
-# NVIpjsr 0.3.0.9000 - (2026-##-##)
+# NVIpjsr 0.3.0.9001 - (2026-##-##)
 
 ## New features:
 
--
+- created `add_sakskonklusjon` for merging sakskonklusjon into PJSdata.
 
 
 ## Bug fixes:
