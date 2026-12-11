@@ -43,10 +43,11 @@
 #' @export
 #'
 #' @examples
-#' saksdata <- combine_sakskonkl_konkl(
+#' \dontrun{
+#' saksdata <- add_sakskonklusjon(
 #'   PJSdata = PJSdata,
-#'   PJSrawdata = PJSrawdata
-#' )
+#'   PJSrawdata = PJSrawdata)
+#' }
 add_sakskonklusjon <- function(PJSdata, PJSrawdata) {
 
   # ARGUMENT CHECKING ----
@@ -88,13 +89,17 @@ add_sakskonklusjon <- function(PJSdata, PJSrawdata) {
     }
 
     if (nrow(sakskonklusjon) > 0) {
-      sakskonklusjon <- sakskonklusjon |>
-        dplyr::select(-c(konklnr, konkl_typekode, sist_endret, endret_av)) |>
-        dplyr::rename(sakskonkl_kjennelsekode = konkl_kjennelsekode, sakskonkl_analyttkode = analyttkode) |>
-        arrange(aar, ansvarlig_seksjon, innsendelsenr, sakskonkl_analyttkode)
+      sakskonklusjon[, c("konklnr", "konkl_typekode", "sist_endret", "endret_av")] <- c(NULL, NULL, NULL, NULL)
 
+      names(sakskonklusjon)[names(sakskonklusjon) == "konkl_kjennelsekode"] <- "sakskonkl_kjennelsekode"
+      names(sakskonklusjon)[names(sakskonklusjon) == "analyttkode"] <- "sakskonkl_analyttkode"
 
-      sakskonklusjon <- aggregate(
+      sakskonklusjon <- sakskonklusjon[order(sakskonklusjon$aar,
+                                             sakskonklusjon$ansvarlig_seksjon,
+                                             sakskonklusjon$innsendelsenr,
+                                             sakskonklusjon$sakskonkl_analyttkode), ]
+
+      sakskonklusjon <- stats::aggregate(
         sakskonklusjon[c("sakskonkl_kjennelsekode", "sakskonkl_analyttkode")],
         by = sakskonklusjon[setdiff(names(sakskonklusjon),
                                     c("sakskonkl_kjennelsekode", "sakskonkl_analyttkode"))],
@@ -166,6 +171,9 @@ remove_matches_from_x <- function(x, y, by) {
 #' @param template \code{[data.frame]} \cr
 #' Data with the wanted columns in the wanted order. Only the column names
 #'     and the column classes are used.
+#' @param source_view \code{[character(1)]} \cr
+#' The name of the source view from which the data was retrieved. This is added
+#'     to the column \code{source_view} in the returned data frame.
 #'
 #' @return \code{[data.frame]} with the same columns as template. If data has
 #'     no rows, an empty data frame with the columns of template is returned.

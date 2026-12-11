@@ -13,6 +13,10 @@ The data that should get the same columns as template.}
 \item{template}{\code{[data.frame]} \cr
 Data with the wanted columns in the wanted order. Only the column names
     and the column classes are used.}
+
+\item{source_view}{\code{[character(1)]} \cr
+The name of the source view from which the data was retrieved. This is added
+    to the column \code{source_view} in the returned data frame.}
 }
 \value{
 \code{[data.frame]} with the same columns as template. If data has

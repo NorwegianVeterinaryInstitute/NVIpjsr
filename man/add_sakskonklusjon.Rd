@@ -49,10 +49,11 @@ sak, the values are aggregated into list columns before being merged with
 \code{PJSdata}.
 }
 \examples{
-saksdata <- combine_sakskonkl_konkl(
+\dontrun{
+saksdata <- add_sakskonklusjon(
   PJSdata = PJSdata,
-  PJSrawdata = PJSrawdata
-)
+  PJSrawdata = PJSrawdata)
+}
 }
 \author{
 Petter Hopp Petter.Hopp@vetinst.no
