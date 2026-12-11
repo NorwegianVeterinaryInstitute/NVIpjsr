@@ -20,7 +20,6 @@
 #'
 #' @param PJSdata [\code{data.frame}]\cr
 #' A data frame containing processed PJS data.
-#'
 #' @param PJSrawdata [\code{list}]\cr
 #' A named list of data frames containing raw tables retrieved from PJS.
 #'
@@ -43,10 +42,11 @@
 #' @export
 #'
 #' @examples
-#' saksdata <- combine_sakskonkl_konkl(
+#' \dontrun{
+#' saksdata <- add_sakskonklusjon(
 #'   PJSdata = PJSdata,
-#'   PJSrawdata = PJSrawdata
-#' )
+#'   PJSrawdata = PJSrawdata)
+#' }
 add_sakskonklusjon <- function(PJSdata, PJSrawdata) {
 
   # ARGUMENT CHECKING ----
@@ -167,6 +167,9 @@ remove_matches_from_x <- function(x, y, by) {
 #' @param template \code{[data.frame]} \cr
 #' Data with the wanted columns in the wanted order. Only the column names
 #'     and the column classes are used.
+#' @param source_view \code{[character(1)]} \cr
+#' The name of the source view from which the data was retrieved. This is added
+#'     to the column \code{source_view} in the returned data frame.
 #'
 #' @return \code{[data.frame]} with the same columns as template. If data has
 #'     no rows, an empty data frame with the columns of template is returned.
