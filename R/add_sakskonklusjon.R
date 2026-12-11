@@ -117,3 +117,72 @@ add_sakskonklusjon <- function(PJSdata, PJSrawdata) {
   return(PJSdata)
 
 }
+
+#' @title Remove matching rows from data x by key
+#' @description Removes matching rows from data x by a key. Is used here for
+#'     removing rows after these rows have been combined together with
+#'     konklusjon or resultat. Thereby, these rows are removed from the data
+#'     that should be combined. Then, the remaining data is the data that have
+#'     not been combined together with konklusjon or resultat.
+#' @param x \code{[data.frame]} \cr
+#' The source data from which the rows that are in rows should be removed.
+#' @param y \code{[data.frame]} \cr
+#' Data with the rows that should be removed from data.
+#' @param by \code{[character]} \cr
+#' The names of the columns that together identify a row. Missing values are
+#'     treated as equal.
+#'
+#' @return \code{[data.frame]} with the remaining rows after the matching rows
+#'     in y have been removed.
+#'
+#' @author Petter Hopp Petter.Hopp@@vetinst.no
+
+remove_matches_from_x <- function(x, y, by) {
+  # Nothing to remove from an empty data frame
+  if (nrow(x) == 0L) {return(x)}
+
+  # If y is empty, return data unchanged
+  if (nrow(y) == 0L) {return(x)}
+
+  # If non-empty data and rows, remove rows from data that are in rows
+  # create key for x
+  x_key <- do.call(paste, c(x[by], sep = "-"))
+  # create key for y
+  y_key <- do.call(paste, c(y[by], sep = "-"))
+  # remove matches from x
+  x <- x[!(x_key %in% y_key), , drop = FALSE]
+
+  return(x)
+}
+
+
+#' @title Align data to the columns of a template
+#' @description Adds the columns in template that are missing in data and
+#'     fills them with \code{NA}. Thereafter, the columns are sorted in the same
+#'     order as in template and columns not in template are removed. Is used
+#'     here so that the partial datasets can be combined with rbind.
+#' @param data \code{[data.frame]} \cr
+#' The data that should get the same columns as template.
+#' @param template \code{[data.frame]} \cr
+#' Data with the wanted columns in the wanted order. Only the column names
+#'     and the column classes are used.
+#'
+#' @return \code{[data.frame]} with the same columns as template. If data has
+#'     no rows, an empty data frame with the columns of template is returned.
+#'
+#' @author Petter Hopp Petter.Hopp@@vetinst.no
+
+align_to_columns <- function(data, template, source_view) {
+  # Assigning NA to new columns fails for a data frame without rows
+  if (nrow(data) == 0) {
+    return(template[0, , drop = FALSE])
+  }
+
+  # Imput NA in columns missing compared to the template
+  data[, base::setdiff(colnames(template), colnames(data))] <- NA
+  data$source_view <- source_view
+  # Order the columns as in the template
+  data <- data[, colnames(template), drop = FALSE]
+
+  return(data)
+}
