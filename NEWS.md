@@ -2,7 +2,7 @@
 
 ## New features:
 
--
+- created `add_sakskonklusjon` for merging sakskonklusjon into PJSdata.
 
 
 ## Bug fixes:
