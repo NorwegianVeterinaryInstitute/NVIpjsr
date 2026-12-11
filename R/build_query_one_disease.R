@@ -114,7 +114,7 @@ build_query_one_disease <- function(year, analytt, hensikt = NULL, metode = NULL
 
   select_year <- build_sql_select_year(year = year, varname = "sak.aar")
 
-  select_analytt <- build_sql_select_code(values = analytt, varname = "analyttkode")
+  select_analytt <- build_sql_select_code(values = analytt, varname = "sakskonkl_analyttkode")
 
   # Build query
   selection_sakskonklusjon <- paste("SELECT v_sakskonklusjon.*,",

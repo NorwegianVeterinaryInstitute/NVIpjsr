@@ -143,7 +143,7 @@ build_query_outbreak <- function(period,
   select_year <- build_sql_select_year(year = period, varname = "sak.aar")
 
   if (!is.null(analytt)) {
-    select_analytt <- build_sql_select_code(values = analytt, varname = "analyttkode")
+    select_analytt <- build_sql_select_code(values = analytt, varname = "sakskonkl_analyttkode")
     select_analytt <- paste0("AND (",
                              select_analytt,
                              ")")

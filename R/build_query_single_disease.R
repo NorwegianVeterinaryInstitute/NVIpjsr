@@ -252,7 +252,7 @@ build_query_single_disease <- function(period,
   sql_snippet_sak_year <- build_sql_select_year(year = year, varname = "sak.aar")
 
   # Build sql code snippet for extracting sakskonkl_analyttkode
-  sql_snippet_sakskonkl_analytt <- build_sql_select_code(values = analytt, varname = "analyttkode")
+  sql_snippet_sakskonkl_analytt <- build_sql_select_code(values = analytt, varname = "sakskonkl_analyttkode")
 
   # Combine modules into query for v_sakskonklusjon
   query_sakskonklusjon <- paste("SELECT v_sakskonklusjon.*,",

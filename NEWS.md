@@ -1,3 +1,27 @@
+# NVIpjsr 0.4.0 - (2026-12-11)
+
+## New features:
+
+- The `build_query`-functions are modified to accept the new definition of v_sakskonklusjon (new column names).
+
+- created `add_sakskonklusjon` for merging sakskonklusjon into PJSdata.
+
+
+## Bug fixes:
+
+-
+
+
+## Other changes:
+
+-
+
+
+## BREAKING CHANGES:
+
+-
+
+
 # NVIpjsr 0.3.0 - (2026-11-19)
 
 ## New features:
