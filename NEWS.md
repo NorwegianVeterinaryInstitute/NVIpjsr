@@ -2,6 +2,8 @@
 
 ## New features:
 
+- The `build_query`-functions are modified to accept the new definition of v_sakskonklusjon (new column names).
+
 - created `add_sakskonklusjon` for merging sakskonklusjon into PJSdata.
 
 

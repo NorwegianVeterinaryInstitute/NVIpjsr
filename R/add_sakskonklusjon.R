@@ -20,7 +20,6 @@
 #'
 #' @param PJSdata [\code{data.frame}]\cr
 #' A data frame containing processed PJS data.
-#'
 #' @param PJSrawdata [\code{list}]\cr
 #' A named list of data frames containing raw tables retrieved from PJS.
 #'
@@ -90,10 +89,6 @@ add_sakskonklusjon <- function(PJSdata, PJSrawdata) {
 
     if (nrow(sakskonklusjon) > 0) {
       sakskonklusjon[, c("konklnr", "konkl_typekode", "sist_endret", "endret_av")] <- c(NULL, NULL, NULL, NULL)
-
-      names(sakskonklusjon)[names(sakskonklusjon) == "konkl_kjennelsekode"] <- "sakskonkl_kjennelsekode"
-      names(sakskonklusjon)[names(sakskonklusjon) == "analyttkode"] <- "sakskonkl_analyttkode"
-
       sakskonklusjon <- sakskonklusjon[order(sakskonklusjon$aar,
                                              sakskonklusjon$ansvarlig_seksjon,
                                              sakskonklusjon$innsendelsenr,
@@ -109,7 +104,8 @@ add_sakskonklusjon <- function(PJSdata, PJSrawdata) {
 
       PJSdata <- merge(
         PJSdata,
-        sakskonklusjon[, c("aar", "ansvarlig_seksjon", "innsendelsenr", "sakskonkl_kjennelsekode", "sakskonkl_analyttkode")],
+        sakskonklusjon[, c("aar", "ansvarlig_seksjon", "innsendelsenr",
+                           "sakskonkl_kjennelsekode", "sakskonkl_analyttkode")],
         by = c("aar", "ansvarlig_seksjon", "innsendelsenr"),
         all.x = TRUE,
         all.y = FALSE)
