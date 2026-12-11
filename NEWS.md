@@ -1,8 +1,10 @@
-# NVIpjsr 0.3.0.9000 - (2026-##-##)
+# NVIpjsr 0.3.0.9001 - (2026-##-##)
 
 ## New features:
 
 - The `build_query`-functions are modified to accept the new definition of v_sakskonklusjon (new column names).
+
+- created `add_sakskonklusjon` for merging sakskonklusjon into PJSdata.
 
 
 ## Bug fixes:
