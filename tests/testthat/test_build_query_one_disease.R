@@ -27,7 +27,7 @@ test_that("build query PD", {
                            "ON (v_sakskonklusjon.aar = sak.aar AND",
                            "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                            "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
-                           "WHERE sak.aar = 2020 AND ( analyttkode = '1502010235' OR analyttkode LIKE '01220104%' )")
+                           "WHERE sak.aar = 2020 AND ( sakskonkl_analyttkode = '1502010235' OR sakskonkl_analyttkode LIKE '01220104%' )")
 
   expect_equal(query["selection_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 
@@ -55,7 +55,7 @@ test_that("build query CMS", {
                            "ON (v_sakskonklusjon.aar = sak.aar AND",
                            "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                            "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
-                           "WHERE sak.aar = 2020 AND ( analyttkode = '15020804' OR analyttkode LIKE '012601%' )")
+                           "WHERE sak.aar = 2020 AND ( sakskonkl_analyttkode = '15020804' OR sakskonkl_analyttkode LIKE '012601%' )")
 
   expect_equal(query["selection_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 
@@ -80,7 +80,7 @@ test_that("build query Vibrio anguillarum", {
                            "ON (v_sakskonklusjon.aar = sak.aar AND",
                            "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                            "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
-                           "WHERE sak.aar = 2020 AND ( analyttkode LIKE '0406020202%' )")
+                           "WHERE sak.aar = 2020 AND ( sakskonkl_analyttkode LIKE '0406020202%' )")
 
   expect_equal(query["selection_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 
@@ -105,7 +105,7 @@ test_that("build query Gjellemykose", {
                            "ON (v_sakskonklusjon.aar = sak.aar AND",
                            "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                            "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
-                           "WHERE sak.aar = 2020 AND ( analyttkode = '0702060406' )")
+                           "WHERE sak.aar = 2020 AND ( sakskonkl_analyttkode = '0702060406' )")
 
   expect_equal(query["selection_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 
