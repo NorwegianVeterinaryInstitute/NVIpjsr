@@ -46,14 +46,9 @@
 #'     all relevant data for an infectious agent and/or disease.
 #'
 #' @template build_query_year
-#' @param analytt [\code{character}]\cr
-#'     Analyttkoder that should be selected. If sub-analytter should be included,
-#'     end the code with \%.
-#' @param hensikt [\code{character}]\cr
-#'     Specific hensiktkoder. If sub-hensikter should be included,
-#'     end the code with \%. Defaults to \code{NULL}.
-#' @param metode [\code{character}]\cr
-#'     Specific metodekoder. Defaults to \code{NULL}.
+#' @template build_query_analyttkode
+#' @template build_query_hensiktkode
+#' @template build_query_metodekode
 #' @template build_query_db
 #'
 #' @return A list with select statements for "v2_sak_m_res" and "v_sakskonklusjon",
