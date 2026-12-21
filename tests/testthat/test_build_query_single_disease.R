@@ -32,7 +32,7 @@ test_that("build query single disease, analytt only", {
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
                           "WHERE sak.aar = 2020 AND",
-                          "(analyttkode = '1502010235' OR analyttkode LIKE '01220104%')")
+                          "(sakskonkl_analyttkode = '1502010235' OR sakskonkl_analyttkode LIKE '01220104%')")
   expect_equal(queries["v_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 })
 
@@ -74,7 +74,7 @@ test_that("build query single disease, analytt and metode", {
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
                           "WHERE sak.aar = 2020 AND",
-                          "(analyttkode = '1502010235' OR analyttkode LIKE '01220104%')")
+                          "(sakskonkl_analyttkode = '1502010235' OR sakskonkl_analyttkode LIKE '01220104%')")
   expect_equal(queries["v_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 })
 
@@ -117,7 +117,7 @@ test_that("build query single disease, analytt and hensikt", {
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
                           "WHERE sak.aar = 2020 AND",
-                          "(analyttkode = '1502010235' OR analyttkode LIKE '01220104%')")
+                          "(sakskonkl_analyttkode = '1502010235' OR sakskonkl_analyttkode LIKE '01220104%')")
   expect_equal(queries["v_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 })
 
@@ -160,7 +160,7 @@ test_that("build query single disease, analytt and utbrudd", {
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
                           "WHERE sak.aar = 2020 AND",
-                          "(analyttkode = '1502010235' OR analyttkode LIKE '01220104%')")
+                          "(sakskonkl_analyttkode = '1502010235' OR sakskonkl_analyttkode LIKE '01220104%')")
   expect_equal(queries["v_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 })
 
@@ -209,7 +209,7 @@ test_that("build query single disease, analytt, hensikt and utbrudd", {
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
                           "WHERE sak.aar = 2020 AND",
-                          "(analyttkode = '1502010235' OR analyttkode LIKE '01220104%')")
+                          "(sakskonkl_analyttkode = '1502010235' OR sakskonkl_analyttkode LIKE '01220104%')")
   expect_equal(queries["v_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 })
 
