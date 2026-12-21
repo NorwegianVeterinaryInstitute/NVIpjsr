@@ -12,8 +12,9 @@ build_sql_select_code(values, varname, db = "PJS")
 }
 \arguments{
 \item{year}{[\code{numeric}]\cr
-One year or a vector giving the first and last years that should 
-be selected.}
+One year or a vector of years. If consecutive years, all years from the
+first to the last year are selected. If non-consecutive years, only the
+years in the vector will be selected.}
 
 \item{varname}{[\code{character(1)}]\cr
 The PJS variable name of the variable in PJS from which the

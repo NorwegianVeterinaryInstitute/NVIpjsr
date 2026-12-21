@@ -8,12 +8,13 @@ build_query_hensikt(year, hensikt, db = "PJS")
 }
 \arguments{
 \item{year}{[\code{numeric}]\cr
-One year or a vector giving the first and last years that should 
-be selected.}
+One year or a vector of years. If consecutive years, all years from the
+first to the last year are selected. If non-consecutive years, only the
+years in the vector will be selected.}
 
 \item{hensikt}{[\code{character}]\cr
-Vector with one or more specific hensiktkoder. If sub-hensikter
-should be included, end the code with \%.}
+Specific hensiktkoder to be selected. If sub-hensikter should be included,
+end the code with "\%". Defaults to \code{NULL}.}
 
 \item{db}{[\code{character(1)}]\cr
 The database for which the query is built. Defaults to "PJS" that currently

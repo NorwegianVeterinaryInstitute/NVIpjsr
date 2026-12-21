@@ -13,9 +13,7 @@
 #'     when using \code{RODBC}.
 #'
 #' @template build_query_year
-#' @param hensikt [\code{character}]\cr
-#'     Vector with one or more specific hensiktkoder. If sub-hensikter
-#'     should be included, end the code with \%.
+#' @template build_query_hensiktkode
 #' @template build_query_db
 #'
 #' @return A list with select statements for "v2_sak_m_res" and "v_sakskonklusjon",

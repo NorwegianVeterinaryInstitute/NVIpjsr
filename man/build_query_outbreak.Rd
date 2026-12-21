@@ -15,22 +15,23 @@ build_query_outbreak(
 }
 \arguments{
 \item{period}{[\code{numeric}]\cr
-Time period given as year. One year or a vector giving the first
-and last years that should be selected.}
+Time period given as one year or a vector of years. If consecutive years,
+all years from the first to the last year are selected. If
+non-consecutive years, only the years in the vector will be selected.}
 
 \item{utbrudd}{[\code{character}]\cr
 Utbruddsid(er) that should be selected. Defaults to \code{NULL}.}
 
 \item{hensikt}{[\code{character}]\cr
-Specific hensiktkoder. If sub-hensikter should be included,
-end the code with \%. Defaults to \code{NULL}.}
+Specific hensiktkoder to be selected. If sub-hensikter should be included,
+end the code with "\%". Defaults to \code{NULL}.}
 
 \item{analytt}{[\code{character}]\cr
-Analyttkoder that should be selected. If sub-analytter should be included,
-end the code with \%. Defaults to \code{NULL}.}
+Analyttkoder to be selected. If sub-analytter should be included,
+end the code with "\%".}
 
 \item{metode}{[\code{character}]\cr
-Specific metodekoder. Defaults to \code{NULL}.}
+Specific metodekoder to be selected. Defaults to \code{NULL}.}
 
 \item{db}{[\code{character(1)}]\cr
 The database for which the query is built. Defaults to "PJS" that currently

@@ -51,16 +51,12 @@
 #'     for which wrong results have been entered.
 #'
 #' @param period [\code{numeric}]\cr
-#'     Time period given as either one year or a vector giving the first
-#'     and last years or as a vector giving the first and last dates.
-#' @param analytt [\code{character}]\cr
-#'     Analyttkoder that should be selected. If sub-analytter should be included,
-#'     end the code with \%.
-#' @param hensikt [\code{character}]\cr
-#'     Specific hensiktkoder. If sub-hensikter should be included,
-#'     end the code with \%. Defaults to \code{NULL}.
-#' @param metode [\code{character}]\cr
-#'     Specific metodekoder. Defaults to \code{NULL}.
+#'     Time period given as one year or a vector of years. If consecutive years,
+#'     all years from the first to the last year are selected. If
+#'     non-consecutive years, only the years in the vector will be selected.
+#' @template build_query_analyttkode
+#' @template build_query_hensiktkode
+#' @template build_query_metodekode
 #' @param utbrudd  [\code{character}]\cr
 #'     Specific utbruddsid(er) that should be selected. Defaults to \code{NULL}.
 #' @template build_query_db

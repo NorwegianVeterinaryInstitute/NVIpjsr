@@ -1,19 +1,9 @@
-# NVIpjsr 0.4.0 - (2026-12-11)
+# NVIpjsr 0.5.0 - (2026-12-21)
 
 ## New features:
 
-- The `build_query`-functions are modified to accept the new definition of
-"v_sakskonklusjon" (new column names).
-
 - The `build_query`-functions now selects non_consequtive years from PJS when
 the input to the argument `year` is non-consequtive years.
-
-- created `add_sakskonklusjon` for merging sakskonklusjon into PJSdata.
-
-
-## Bug fixes:
-
--
 
 
 ## Other changes:
@@ -28,6 +18,15 @@ the improvement.
 `retrieve_PJSdata` is now treated as non_consequtive years. If consequtive years
 are wanted, the input must be written as `year = c(2024:2026)`.
 
+
+# NVIpjsr 0.4.0 - (2026-12-11)
+
+## New features:
+
+- The `build_query`-functions are modified to accept the new definition of
+"v_sakskonklusjon" (new column names).
+
+- created `add_sakskonklusjon` for merging sakskonklusjon into PJSdata.
 
 
 # NVIpjsr 0.3.0 - (2026-11-19)
