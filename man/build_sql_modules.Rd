@@ -4,7 +4,7 @@
 \alias{build_sql_modules}
 \alias{build_sql_select_year}
 \alias{build_sql_select_code}
-\title{Builds sql modules to be included in select statements for PJS}
+\title{Builds SQL modules to be included in select statements for PJS}
 \usage{
 build_sql_select_year(year, varname, db = "PJS")
 
@@ -29,32 +29,46 @@ The value of the codes that should be selected. If sub-codes should be
 included, add "\%" after the code, see example.}
 }
 \value{
-SQL-code to be included when building select-statements for PJS.
+A character string containing SQL syntax to be included
+    when building SELECT statements for PJS.
 }
 \description{
-Builds sql modules to be included in select statements for PJS
+Builds SQL modules to be included in select statements for PJS
    when building queries for selecting data. The functions takes the values
-   for which observations should be selected as input and builds the
-   sql syntax.
+   for which observations should be selected as input and build the
+   corresponding SQL syntax.
 }
 \details{
-\code{build_sql_select_year} builds the SQL syntax to select observations
-    from one or more consecutive years from PJS. The input can be given as
-    one year, the first and last year or a range of years. If a range is given,
-    this will be interpreted as first and last years and all years in between
-    will be included.
+#' \code{build_sql_select_year} builds the SQL syntax to select observations
+   from one or more years from PJS. The input can be a single year or a
+   vector of years. The years do not need to be consecutive.
+   Duplicate years are removed and the years are sorted before generating
+   the SQL syntax.
+
+The SQL syntax depends on the supplied years:
+\itemize{
+  \item If one year is supplied, the equality operator (\code{=}) is used.
+  \item If consecutive years are supplied, the operators \code{>=} and
+  \code{<=} are used to select all years in the range.
+  \item If consecutive years are supplied and the last year is the
+  current year, only \code{>=} is used, allowing selection of
+  observations from subsequent years.
+  \item If non-consecutive years are supplied, the SQL \code{IN}
+  operator is used to select only the specified years.
+}
 
 \code{build_sql_select_code} builds the SQL syntax to select observations
-    with the given code values from one variable in PJS with hierarchical codes.
-    When the code value including sub codes  should be selected, add "%" to the
-    code, see example.
+    with the given code values from one variable in PJS with hierarchical
+    codes. When the code value including sub codes should be selected, add
+    "\%" after the code, see example.
 
-Be aware that these functions only builds an sql building block to be
+Be aware that these functions only builds an SQL building block to be
     included into a select statement. It will not build a complete select
     statement. These functions are mainly intended for internal use and
     are called from
     \ifelse{html}{\code{\link{build_query_hensikt}}}{\code{build_query_hensikt}},
-    \ifelse{html}{\code{\link{build_query_one_disease}}}{\code{build_query_one_disease}}
+    \ifelse{html}{\code{\link{build_query_one_disease}}}{\code{build_query_one_disease}},
+    \ifelse{html}{\code{\link{build_query_single_disease}}}{\code{build_query_single_disease}}
     and
     \ifelse{html}{\code{\link{build_query_outbreak}}}{\code{build_query_outbreak}}.
     If generating own select statements, these can be used to facilitate
@@ -62,12 +76,26 @@ Be aware that these functions only builds an sql building block to be
     and brackets to get the intended select statement.
 }
 \examples{
-# SQL-select module for selecting year from PJS
-build_sql_select_year(year = 2020, varname = "aar")
+# Select observations from a single year
+build_sql_select_year(2000, "aar")
+# "aar = 2000"
 
-build_sql_select_year(year = c(2019, 2021), varname = "aar")
+# Select observations from consecutive years
+build_sql_select_year(2000:2005, "aar")
+# "aar >= 2000 AND aar <= 2005"
 
-build_sql_select_year(year = c(2019:2021), varname = "aar")
+# Select observations from non-consecutive years
+build_sql_select_year(c(2000, 2005, 2010), "aar")
+# "aar IN (2000, 2005, 2010)"
+
+# Unordered years and duplicates are handled automatically
+build_sql_select_year(c(2005, 2000, 2005), "aar")
+# "aar IN (2000, 2005)"
+
+# Select observations from a range ending in the current year
+current_year <- as.integer(format(Sys.Date(), "\%Y"))
+build_sql_select_year((current_year - 2):current_year, "aar")
+# Uses "aar >= ..." to include subsequent years
 
 # SQL-select module for selecting hensiktkode from PJS
 build_sql_select_code(values = "0100101", varname = "hensiktkode", db = "PJS")
@@ -77,6 +105,7 @@ build_sql_select_code(values = "0100101\%", varname = "hensiktkode", db = "PJS")
 build_sql_select_code(values = c("0100101", "0100101007", "0100102\%", "0100202\%"),
                       varname = "hensiktkode",
                       db = "PJS")
+
 }
 \author{
 Petter Hopp Petter.Hopp@vetinst.no

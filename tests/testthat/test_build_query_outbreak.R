@@ -55,7 +55,7 @@ test_that("build query ND outbreak", {
                           "ON (v_sakskonklusjon.aar = sak.aar AND",
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
-                          "WHERE sak.aar = 2022 AND (analyttkode LIKE '01130301%')")
+                          "WHERE sak.aar = 2022 AND (sakskonkl_analyttkode LIKE '01130301%')")
 
   expect_equal(query["selection_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 
@@ -96,7 +96,7 @@ test_that("build query HPAI outbreak", {
                           "ON (v_sakskonklusjon.aar = sak.aar AND",
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
-                          "WHERE sak.aar >= 2020 AND sak.aar <= 2022 AND (analyttkode LIKE '01150101%')")
+                          "WHERE sak.aar >= 2020 AND sak.aar <= 2022 AND (sakskonkl_analyttkode LIKE '01150101%')")
 
   expect_equal(query["selection_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 
@@ -125,7 +125,7 @@ test_that("build query P. ovis outbreak", {
                           "ON (v_sakskonklusjon.aar = sak.aar AND",
                           "v_sakskonklusjon.ansvarlig_seksjon = sak.ansvarlig_seksjon AND",
                           "v_sakskonklusjon.innsendelsesnummer = sak.innsendelsesnummer)",
-                          "WHERE sak.aar >= 2019 AND sak.aar <= 2022 AND (analyttkode LIKE '0302060104050102%')")
+                          "WHERE sak.aar >= 2019 AND sak.aar <= 2022 AND (sakskonkl_analyttkode LIKE '0302060104050102%')")
 
   expect_equal(query["selection_sakskonklusjon"][[1]], correct_result, ignore_attr = TRUE)
 
