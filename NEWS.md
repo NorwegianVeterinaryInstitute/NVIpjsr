@@ -1,14 +1,9 @@
-# NVIpjsr 0.4.0.9000 - (2026-##-##)
+# NVIpjsr 0.5.0 - (2026-12-21)
 
 ## New features:
 
 - The `build_query`-functions now selects non_consequtive years from PJS when
 the input to the argument `year` is non-consequtive years.
-
-
-## Bug fixes:
-
--
 
 
 ## Other changes:
