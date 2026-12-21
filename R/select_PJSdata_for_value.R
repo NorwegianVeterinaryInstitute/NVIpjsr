@@ -99,7 +99,8 @@ select_PJSdata_for_value <- function(data,
   #   ktr$combined_codes <- apply(ktr[, c("hensiktkode", code_column)], 1, FUN = paste, collapse = "-")
   # }
   if (length(code_column) > 1) {
-    ktr$combined_codes <- apply(ktr[, c(code_column)], 1, FUN = paste, collapse = "-")
+    # ktr$combined_codes <- apply(ktr[, c(code_column)], 1, FUN = paste, collapse = "-")
+    ktr$combined_codes <- do.call(paste, c(ktr[code_column], sep = "-"))
     value_2_check <- gsub(pattern = "%", replacement = "[[:digit:]]*", x = value_2_check, fixed = TRUE)
     value_2_check_start <- paste0("^", value_2_check, "-")
     value_2_check_middle <- paste0("-", value_2_check, "-")
@@ -116,9 +117,12 @@ select_PJSdata_for_value <- function(data,
 
 
   # Find records deviating from detected code values
-  ktr <- ktr |>
-    dplyr::rowwise() |>
-    dplyr::mutate(select = max(unlist(lapply(value_2_check, grep, x = combined_codes)), 0))
+  # ktr <- ktr |>
+  #   dplyr::rowwise() |>
+  #   dplyr::mutate(select = max(unlist(lapply(value_2_check, grep, x = combined_codes)), 0))
+  u <- unique(ktr$combined_codes)
+  hit <- grepl(paste(value_2_check, collapse = "|"), u)
+  ktr$select <- hit[match(ktr$combined_codes, u)]
 
  if (inherits(keep_selected, what = "logical")) {
     ktr$select <- as.logical(ktr$select)
