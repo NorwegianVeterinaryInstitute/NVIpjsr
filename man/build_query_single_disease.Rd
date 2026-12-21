@@ -15,19 +15,20 @@ build_query_single_disease(
 }
 \arguments{
 \item{period}{[\code{numeric}]\cr
-Time period given as either one year or a vector giving the first
-and last years or as a vector giving the first and last dates.}
+Time period given as one year or a vector of years. If consecutive years,
+all years from the first to the last year are selected. If
+non-consecutive years, only the years in the vector will be selected.}
 
 \item{analytt}{[\code{character}]\cr
-Analyttkoder that should be selected. If sub-analytter should be included,
-end the code with \%.}
+Analyttkoder to be selected. If sub-analytter should be included,
+end the code with "\%".}
 
 \item{hensikt}{[\code{character}]\cr
-Specific hensiktkoder. If sub-hensikter should be included,
-end the code with \%. Defaults to \code{NULL}.}
+Specific hensiktkoder to be selected. If sub-hensikter should be included,
+end the code with "\%". Defaults to \code{NULL}.}
 
 \item{metode}{[\code{character}]\cr
-Specific metodekoder. Defaults to \code{NULL}.}
+Specific metodekoder to be selected. Defaults to \code{NULL}.}
 
 \item{utbrudd}{[\code{character}]\cr
 Specific utbruddsid(er) that should be selected. Defaults to \code{NULL}.}
